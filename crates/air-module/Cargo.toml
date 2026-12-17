@@ -1,0 +1,22 @@
+[package]
+name = "air-module"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "The air module: the layer air, the gas of the U.S. Standard Atmosphere 1976 with Rayleigh scattering, in level 0 gas tiles."
+
+[lib]
+name = "air_module"
+path = "src/lib.rs"
+# `cdylib` is the WebAssembly module; `rlib` is what the command line and
+# the tests link.
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "air-module"
+path = "src/main.rs"
+
+[dependencies]
+gx-core = { workspace = true }
+gx-module-guest = { workspace = true }
+gas-layer = { path = "../gas-layer" }

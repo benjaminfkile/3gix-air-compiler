@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/gas-layer", "crates/air-module", "crates/ozone-module"]
+
+[workspace.package]
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+# Pinned by revision, the one the hub pins (native/GX_CORE_REV): the first
+# with gas tiles (`gx_core::gas`). Without default features: the library's
+# own C ABI and wasm-bindgen exports would bring imports into a module
+# (core docs/modules.md).
+gx-core = { git = "https://github.com/benjaminfkile/3gix-core", rev = "b960e7be99834384b573cb5664e9035ca8e6bc04", default-features = false }
+# The module ABI guest kit (core docs/modules.md), from the same revision.
+gx-module-guest = { git = "https://github.com/benjaminfkile/3gix-core", rev = "b960e7be99834384b573cb5664e9035ca8e6bc04" }
