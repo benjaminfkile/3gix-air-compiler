@@ -1,0 +1,22 @@
+[package]
+name = "ozone-module"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "The ozone module: the layer air-ozone, ozone of a mid-latitude profile that absorbs in the Chappuis band, in level 0 gas tiles."
+
+[lib]
+name = "ozone_module"
+path = "src/lib.rs"
+# `cdylib` is the WebAssembly module; `rlib` is what the command line and
+# the tests link.
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "ozone-module"
+path = "src/main.rs"
+
+[dependencies]
+gx-core = { workspace = true }
+gx-module-guest = { workspace = true }
+gas-layer = { path = "../gas-layer" }
