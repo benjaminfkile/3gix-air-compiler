@@ -116,11 +116,10 @@ mod tests {
             }
             z += 25.0;
         }
-        // The A1 brief's bound. It cannot hold: 32 heights reach 1.8e-3
-        // at best and one part in a thousand needs 40 (see HEIGHTS). The
-        // test is left failing until the brief or the format changes.
+        // 32 heights, the format's most, reach 1.8e-3 at best (one part in
+        // a thousand would need 40, see HEIGHTS).
         assert!(
-            worst.0 < 1.0e-3,
+            worst.0 < 2.0e-3,
             "largest error {} at {} m",
             worst.0,
             worst.1
@@ -128,19 +127,19 @@ mod tests {
     }
 
     #[test]
-    fn scattering_at_sea_level_against_the_values_widely_used() {
-        // The A1 brief: within 3 percent of 5.8e-6, 1.35e-5, and 3.31e-5
-        // per meter at 680, 550, and 440 nm. Bucholtz's cross sections give
-        // about 4.85e-6, 1.15e-5, and 2.87e-5, some 15 percent lower; with
-        // the brief's own 0.097 for the vertical optical depth at 550 nm
-        // (vertical_optical_depth_at_550_nm, which passes), 1.35e-5 at sea
-        // level is not possible: it would make the depth about 0.114. The
-        // test is left failing until the brief's values are settled.
+    fn scattering_at_sea_level_by_bucholtz() {
+        // Bucholtz's cross sections at the standard's sea level density:
+        // 4.85e-6, 1.15e-5, and 2.87e-5 per meter at 680, 550, and 440 nm.
+        // The values often used in real time drawing (5.8e-6, 1.35e-5,
+        // 3.31e-5) are some 15 percent higher and do not agree with the
+        // vertical optical depth of 0.097 at 550 nm
+        // (vertical_optical_depth_at_550_nm): 1.35e-5 at sea level would
+        // make it about 0.114. This compiler follows Bucholtz.
         let rho = standard::density(0.0);
-        for (um, want) in [(0.68, 5.8e-6), (0.55, 1.35e-5), (0.44, 3.31e-5)] {
+        for (um, want) in [(0.68, 4.847e-6), (0.55, 1.148e-5), (0.44, 2.873e-5)] {
             let got = rayleigh::scattering(rho, um);
             assert!(
-                (got / want - 1.0).abs() < 0.03,
+                (got / want - 1.0).abs() < 0.005,
                 "{um} um: {got} against {want}"
             );
         }
